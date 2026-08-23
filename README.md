@@ -119,10 +119,15 @@ Si una validacion falla, la API responde **400** con el mensaje exacto de la cla
 2. **IMPORTANTE:**
 asegurarse de que el archivo `.env` se haya extraido correctamente en la raiz del proyecto.
 En el dado hecho que el archivo `.env` no se incluye en el archivo comprimido (.zip),
- cree un archivo llamado `.env` en la raiz del proyecto y pegue exactamente el siguiente contenido:
+ cree un archivo llamado `.env` en la raiz del proyecto (puede copiar `.env.example`) y pegue exactamente el siguiente contenido:
 
    PORT=3000
    MONGO_URI=mongodb://admin:1234@ac-w8fy4cr-shard-00-00.grym4vb.mongodb.net:27017,ac-w8fy4cr-shard-00-01.grym4vb.mongodb.net:27017,ac-w8fy4cr-shard-00-02.grym4vb.mongodb.net:27017/serviexpress?ssl=true&replicaSet=atlas-bh70zb-shard-0&authSource=admin&retryWrites=true&w=majority
 
 3. Ejecutar `node server.js` en la terminal.
 4. Abrir `http://localhost:3000` en su navegador web para acceder al sistema.
+
+**Nota:** si MongoDB Atlas no estuviera disponible (sin internet o red que bloquee el puerto 27017),
+la aplicacion sigue funcionando con persistencia simulada en memoria, dejando constancia en consola
+(`[Repositorio] Reserva guardada en MEMORIA`). Esto cumple con lo indicado en el instructivo para
+casos donde no sea posible conectar una BD real.
