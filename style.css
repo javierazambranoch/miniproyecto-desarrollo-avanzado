@@ -1,0 +1,298 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #262b33;
+}
+
+/* ---------- Encabezado ---------- */
+
+.site-header {
+    background-color: #1b2733;
+    color: #fff;
+    padding: 16px 24px;
+    border-bottom: 4px solid #e8590c;
+}
+
+.header-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background-color: #e8590c;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: .3px;
+}
+
+.site-header p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #aab4bf;
+}
+
+/* ---------- Layout principal ---------- */
+
+main {
+    max-width: 1020px;
+    margin: 26px auto 50px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.form-section,
+.list-section {
+    background-color: #fff;
+    border: 1px solid #dde2e8;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.form-section h2,
+.list-section h2 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    border-bottom: 1px solid #edf0f3;
+    padding-bottom: 10px;
+}
+
+/* ---------- Formulario ---------- */
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5361;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #c8cfd8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #fff;
+    color: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #e8590c;
+    box-shadow: 0 0 0 3px rgba(232, 89, 12, .18);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 6px;
+    transition: background-color .15s ease;
+}
+
+.btn-primary {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px;
+    background-color: #e8590c;
+    color: #fff;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #c94a08;
+}
+
+.btn-secondary {
+    padding: 7px 14px;
+    background-color: #fff;
+    color: #4a5361;
+    border: 1px solid #c8cfd8;
+    font-size: 13px;
+}
+
+.btn-secondary:hover {
+    background-color: #f5f6f8;
+}
+
+/* ---------- Mensajes ---------- */
+
+#mensaje {
+    margin-top: 14px;
+}
+
+#mensaje.success,
+#mensaje.error {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#mensaje.success {
+    background-color: #e6f4ea;
+    color: #1e7b34;
+    border: 1px solid #bfe3c8;
+}
+
+#mensaje.error {
+    background-color: #fdecec;
+    color: #b3261e;
+    border: 1px solid #f5c6c4;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- Listado de reservas ---------- */
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list-header h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.contador {
+    font-size: 13px;
+    font-weight: normal;
+    color: #8a93a1;
+}
+
+.reserva-card {
+    border: 1px solid #dde2e8;
+    border-left: 4px solid #98a2ae;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background-color: #fff;
+}
+
+.reserva-card.mantenimiento {
+    border-left-color: #0b7261;
+}
+
+.reserva-card.reparacion {
+    border-left-color: #c2410c;
+}
+
+.reserva-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.mantenimiento .badge {
+    background-color: #dff3ef;
+    color: #0b7261;
+}
+
+.reparacion .badge {
+    background-color: #fbe9dd;
+    color: #c2410c;
+}
+
+.ticket {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #8a93a1;
+}
+
+.reserva-info {
+    margin: 0;
+    font-size: 14px;
+}
+
+.reserva-info div {
+    padding: 2px 0;
+}
+
+.reserva-info strong {
+    color: #4a5361;
+    font-weight: 600;
+}
+
+.vacio {
+    color: #8a93a1;
+    font-size: 14px;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* ---------- Pie de pagina ---------- */
+
+.site-footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: #8a93a1;
+    border-top: 1px solid #dde2e8;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 820px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}

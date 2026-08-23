@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiExpress - Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">SE</div>
+            <div>
+                <h1>ServiExpress</h1>
+                <p>Sistema de Reservacion de Servicios Tecnicos</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>Agendar nueva reserva</h2>
+            <form id="reserva-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre del cliente</label>
+                    <input type="text" id="nombre" placeholder="Ej: Juan Perez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rut">RUT</label>
+                    <input type="text" id="rut" placeholder="Ej: 12.345.678-5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono">Telefono</label>
+                    <input type="text" id="telefono" placeholder="Ej: 912345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="equipo">Equipo o dispositivo</label>
+                    <input type="text" id="equipo" placeholder="Ej: Notebook HP" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora">Hora</label>
+                        <input type="time" id="hora" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo">Tipo de servicio</label>
+                    <select id="tipo" required>
+                        <option value="">Seleccione...</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="reparacion">Reparacion</option>
+                    </select>
+                </div>
+
+                <div id="extra-mantenimiento" class="hidden">
+                    <div class="form-group">
+                        <label for="tipoMantenimiento">Tipo de mantenimiento</label>
+                        <select id="tipoMantenimiento">
+                            <option value="preventivo">Preventivo</option>
+                            <option value="correctivo">Correctivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="extra-reparacion" class="hidden">
+                    <div class="form-group">
+                        <label for="sintoma">Sintoma o problema</label>
+                        <textarea id="sintoma" rows="3" placeholder="Describa que le ocurre al equipo"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Confirmar reserva</button>
+            </form>
+            <div id="mensaje"></div>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2>Reservas agendadas <span id="contador" class="contador"></span></h2>
+                <button id="btn-actualizar" class="btn-secondary">Actualizar</button>
+            </div>
+            <div id="lista-reservas">
+                <!-- Las reservas se cargan con app.js -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>ServiExpress &middot; Mini Proyecto Programacion Orientada a Objetos</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
