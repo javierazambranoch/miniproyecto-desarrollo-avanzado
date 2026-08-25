@@ -92,6 +92,137 @@
                 <!-- Las reservas se cargan con app.js -->
             </div>
         </section>
+
+        <section class="calendar-section">
+            <div class="cal-topbar">
+                <div>
+                    <h2>Calendario de eventos</h2>
+                    <p class="cal-subtitulo">Agenda particular por establecimiento y fechas publicadas por DAEM para toda la comuna.</p>
+                </div>
+                <div class="sesion-box">
+                    <label for="cal-establecimiento">Sesion iniciada como</label>
+                    <select id="cal-establecimiento">
+                        <option value="DAEM">DAEM (administracion comunal)</option>
+                        <option value="Escuela Brasil">Escuela Brasil</option>
+                        <option value="Liceo Politecnico">Liceo Politecnico</option>
+                        <option value="Colegio San Martin">Colegio San Martin</option>
+                    </select>
+                    <span id="cal-aviso-sesion"></span>
+                </div>
+            </div>
+
+            <div class="cal-layout">
+                <div class="cal-panel">
+                    <div class="cal-nav">
+                        <button id="cal-prev" class="btn-secondary" type="button">&lsaquo;</button>
+                        <h3 id="cal-titulo-mes"></h3>
+                        <button id="cal-next" class="btn-secondary" type="button">&rsaquo;</button>
+                    </div>
+                    <div class="cal-semana">
+                        <span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+                    </div>
+                    <div id="cal-dias" class="cal-dias"></div>
+                    <div class="cal-leyenda">
+                        <span><i class="punto punto-daem"></i> Evento DAEM (todos)</span>
+                        <span><i class="punto punto-agenda"></i> Agenda propia</span>
+                    </div>
+                </div>
+
+                <div class="cal-lado">
+                    <div class="evento-form-card">
+                        <h3>Registrar evento en la agenda</h3>
+                        <form id="evento-form">
+                            <div class="form-group">
+                                <label for="evento-titulo">Titulo del evento</label>
+                                <input type="text" id="evento-titulo" placeholder="Ej: Reunion de apoderados" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="evento-fecha">Fecha</label>
+                                    <input type="date" id="evento-fecha" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="evento-hora">Hora</label>
+                                    <input type="time" id="evento-hora" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="evento-descripcion">Descripcion</label>
+                                <textarea id="evento-descripcion" rows="2" placeholder="Detalle opcional del evento"></textarea>
+                            </div>
+                            <div id="extra-alcance" class="hidden">
+                                <div class="form-group">
+                                    <label for="evento-alcance">Visibilidad del evento</label>
+                                    <select id="evento-alcance">
+                                        <option value="daem">Publicar para TODOS los establecimientos</option>
+                                        <option value="agenda">Registrar solo para DAEM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Guardar evento</button>
+                        </form>
+                        <div id="mensaje-evento"></div>
+                    </div>
+
+                    <div class="eventos-del-dia">
+                        <h3 id="titulo-dia-seleccionado">Eventos del dia</h3>
+                        <div id="lista-eventos-dia"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="solicitudes-section">
+            <div class="sol-topbar">
+                <div>
+                    <h2>Solicitudes de productos al DAEM</h2>
+                    <p class="cal-subtitulo">Cada establecimiento solicita productos y DAEM gestiona su estado; cada cambio llega por chat personal al establecimiento.</p>
+                </div>
+                <button id="btn-actualizar-solicitudes" class="btn-secondary" type="button">Actualizar</button>
+            </div>
+
+            <div class="sol-layout">
+                <div class="sol-panel">
+                    <div id="sol-form-box" class="evento-form-card">
+                        <h3>Nueva solicitud</h3>
+                        <form id="solicitud-form">
+                            <div class="form-group">
+                                <label for="sol-producto">Producto solicitado</label>
+                                <input type="text" id="sol-producto" placeholder="Ej: Toner para impresora HP" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sol-cantidad">Cantidad</label>
+                                    <input type="number" id="sol-cantidad" min="1" value="1" required>
+                                </div>
+                                <div class="form-group"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sol-detalle">Detalle o justificacion</label>
+                                <textarea id="sol-detalle" rows="2" placeholder="Explica para que necesitas el producto"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Enviar solicitud al DAEM</button>
+                        </form>
+                        <div id="mensaje-solicitud"></div>
+                    </div>
+
+                    <div class="list-header">
+                        <h3>Solicitudes <span id="contador-solicitudes" class="contador"></span></h3>
+                    </div>
+                    <div id="lista-solicitudes"></div>
+                </div>
+
+                <div class="chat-panel">
+                    <h3 id="chat-titulo">Chat de la solicitud</h3>
+                    <p id="chat-subtitulo" class="cal-subtitulo">Selecciona una solicitud para ver su conversacion personal con el establecimiento.</p>
+                    <div id="chat-mensajes" class="hidden"></div>
+                    <form id="chat-form" class="hidden">
+                        <input type="text" id="chat-texto" placeholder="Escribe un mensaje..." autocomplete="off" required>
+                        <button type="submit" class="btn-primary btn-chat-enviar">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
